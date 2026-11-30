@@ -1462,3 +1462,19 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
     background: radial-gradient(120px circle at 50% 50%, rgba(83,132,255,.34) 0%, rgba(56,104,255,.12) 42%, transparent 72%);
   }
 }
+
+
+/* Refinamento solicitado: botões pretos com contorno azul e luz apenas no hover */
+.cta-btn, .behance-btn {
+  background: #020204;
+  border-color: #1c3ad8;
+  box-shadow: none;
+}
+.cta-btn:hover, .behance-btn:hover {
+  background: #030308;
+  border-color: #4d76ff;
+  box-shadow: 0 0 14px rgba(40, 91, 255, .13);
+}
+@media (hover: none) {
+  .cta-btn::before, .behance-btn::before { opacity: 0; }
+}
