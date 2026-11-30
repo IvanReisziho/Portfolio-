@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.04, rootMargin: "0px 0px 100px 0px" });
+    }, { threshold: 0.12 });
     revealEls.forEach(el => io.observe(el));
   }
 
@@ -108,11 +108,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function openModal(modal) {
     if (!modal) return;
     lastFocusedElement = document.activeElement;
-    // Evita baixar dezenas de imagens dos projetos antes de o usuário abrir a galeria.
-    modal.querySelectorAll('img[data-src]').forEach(img => {
-      img.src = img.dataset.src;
-      img.removeAttribute('data-src');
-    });
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -192,18 +187,4 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.key === 'Escape') closeMenu();
     });
   }
-});
-
-// Em dispositivos de toque, um toque sobre o vídeo ativa/desativa seu áudio.
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-  document.querySelectorAll('#videos .video-card video, #videos-single .single-card video, #videos-feed .feed-card video, #videos-horizontal .video-card video').forEach(video => {
-    video.setAttribute('aria-label', 'Toque para ativar ou desativar o som');
-    video.addEventListener('click', () => {
-      const turnOn = video.muted;
-      document.querySelectorAll('main video').forEach(other => { if (other !== video) other.muted = true; });
-      video.muted = !turnOn;
-      if (video.paused) video.play().catch(() => {});
-    });
-  });
 });
