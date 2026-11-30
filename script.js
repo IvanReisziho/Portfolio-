@@ -245,6 +245,32 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+// ---------- Liquid glass: luz acompanha o ponteiro, sem cálculo durante scroll ----------
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.cta-btn, .behance-btn').forEach(button => {
+    let frame = 0;
+    let clientX = 0, clientY = 0;
+    button.addEventListener('pointermove', event => {
+      clientX = event.clientX;
+      clientY = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        const rect = button.getBoundingClientRect();
+        button.style.setProperty('--light-x', `${clientX - rect.left}px`);
+        button.style.setProperty('--light-y', `${clientY - rect.top}px`);
+        frame = 0;
+      });
+    }, { passive: true });
+    button.addEventListener('pointerleave', () => {
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      button.style.removeProperty('--light-x');
+      button.style.removeProperty('--light-y');
+    });
+  });
+}
+
+
 // ---------- Glow dinâmico dos botões ----------
 document.querySelectorAll('.cta-btn, .behance-btn').forEach((button) => {
   const updateGlow = (event) => {
@@ -254,7 +280,6 @@ document.querySelectorAll('.cta-btn, .behance-btn').forEach((button) => {
     button.style.setProperty('--gx', `${x}%`);
     button.style.setProperty('--gy', `${y}%`);
   };
-
   button.addEventListener('pointermove', updateGlow);
   button.addEventListener('pointerenter', updateGlow);
 });

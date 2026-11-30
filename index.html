@@ -307,21 +307,24 @@ footer {
 </style>
 
 <style id="hero-spline-responsive-position">
-/* Correção de enquadramento do crachá para notebooks e telas quadradas.
-   Mantém inalteradas as telas largas e a versão mobile sem Spline. */
-@media (min-width: 1251px) and (max-width: 1440px) {
+/* Enquadramento progressivo do Spline: somente desktop/intermediário.
+   Desktop largo e mobile <= 860px conservam o comportamento original. */
+@media (min-width: 861px) and (max-width: 1550px) {
   #hero.hero-model-2 .hero-media spline-viewer {
-    left: calc(13% - 5vw);
+    left: -6%;
+    width: 58%;
   }
 }
-@media (min-width: 1051px) and (max-width: 1250px) {
+@media (min-width: 861px) and (max-width: 1250px) {
   #hero.hero-model-2 .hero-media spline-viewer {
-    left: calc(13% - 13vw);
+    left: -10%;
+    width: 62%;
   }
 }
 @media (min-width: 861px) and (max-width: 1050px) {
   #hero.hero-model-2 .hero-media spline-viewer {
-    left: calc(13% - 22vw);
+    left: -14%;
+    width: 65%;
   }
 }
 </style>

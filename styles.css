@@ -1284,39 +1284,126 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 @media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none; } }
 
 
-/* ---------- Botões com glow azul dinâmico ---------- */
+/* ---------- Liquid glass azul: brilho, refração e luz de ponteiro ---------- */
+.cta-btn,
+.behance-btn {
+  --light-x: 50%;
+  --light-y: 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #f7f9ff;
+  border: 1px solid rgba(113, 173, 255, .68);
+  background:
+    radial-gradient(ellipse 110% 145% at 52% -60%, rgba(170, 212, 255, .27), transparent 65%),
+    linear-gradient(170deg, rgba(34, 77, 151, .42) 0%, rgba(8, 24, 67, .64) 47%, rgba(5, 17, 49, .92) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(223, 241, 255, .58),
+    inset 0 -2px 8px rgba(10, 53, 166, .40),
+    inset 0 0 17px rgba(54, 121, 240, .12),
+    0 1px 2px rgba(110, 170, 255, .10),
+    0 7px 19px rgba(0, 11, 57, .38);
+  text-shadow: 0 1px 3px rgba(0, 10, 50, .55);
+  transition: transform .25s ease, box-shadow .28s ease, border-color .28s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Ponto luminoso interno, sem animação constante; segue o cursor via JS */
+.cta-btn::before,
+.behance-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 105px 75px at var(--light-x) var(--light-y), rgba(164, 214, 255, .74), rgba(55, 119, 249, .43) 33%, rgba(11, 79, 208, .16) 65%, transparent 94%);
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+/* Reflexos discretos: borda superior e fundo azul refratado */
+.cta-btn::after,
+.behance-btn::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(175deg, rgba(241, 250, 255, .25) 0%, rgba(255,255,255,.045) 11%, transparent 39%),
+    radial-gradient(ellipse 87% 45% at 50% 109%, rgba(53, 130, 255, .33), transparent 78%);
+  box-shadow: inset 0 -1px 0 rgba(127, 199, 255, .24);
+}
+.cta-btn > *,
+.behance-btn > * { position: relative; z-index: 1; }
+.cta-btn:hover,
+.behance-btn:hover {
+  color: #fff;
+  background-color: transparent;
+  transform: translateY(-1px);
+  border-color: rgba(173, 220, 255, .96);
+  box-shadow:
+    inset 0 1px 0 rgba(242, 251, 255, .82),
+    inset 0 -2px 12px rgba(14, 67, 209, .52),
+    inset 0 0 21px rgba(68, 144, 255, .18),
+    0 0 18px rgba(44, 118, 255, .28),
+    0 10px 24px rgba(0, 15, 67, .47);
+}
+.cta-btn:hover::before,
+.behance-btn:hover::before { opacity: 1; }
+.cta-btn:active,
+.behance-btn:active { transform: translateY(0) scale(.995); }
+.behance-btn { margin: 14px 18px 18px; padding: 10px 18px; }
+@media (hover: none) {
+  .cta-btn::before,
+  .behance-btn::before {
+    opacity: .24;
+    background: radial-gradient(ellipse 105px 60px at 50% 15%, rgba(131, 194, 255, .55), transparent 88%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-btn, .behance-btn,
+  .cta-btn::before, .behance-btn::before { transition: none; }
+}
+
+
+/* ---------- Override final dos botões: contorno azul + glow no hover ---------- */
 .cta-btn,
 .behance-btn{
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border-radius: 999px;
-  border: 1px solid rgba(80, 123, 255, 0.78);
-  background:
-    linear-gradient(180deg, rgba(11, 18, 44, 0.96) 0%, rgba(7, 12, 32, 0.98) 100%),
-    radial-gradient(circle at 50% 120%, rgba(48, 93, 255, 0.24), transparent 55%);
+  background: rgba(6, 10, 24, 0.68);
+  border: 1px solid rgba(28, 58, 216, 0.95);
   color: #FFFFFF;
+  text-decoration: none;
+  cursor: pointer;
   box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,0.03),
-    inset 0 0 24px rgba(53, 97, 255, 0.10),
-    0 10px 24px rgba(3, 10, 35, 0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.02),
     0 0 0 1px rgba(28, 58, 216, 0.10);
   transition:
-    transform .22s ease,
     border-color .22s ease,
+    color .22s ease,
     box-shadow .25s ease,
-    background .25s ease;
+    transform .22s ease,
+    background .22s ease;
 }
 
 .cta-btn::before,
 .behance-btn::before{
   content: '';
   position: absolute;
-  inset: -18%;
+  inset: -24%;
   border-radius: inherit;
   pointer-events: none;
-  background:
-    radial-gradient(130px circle at var(--gx, 50%) var(--gy, 50%), rgba(120, 174, 255, 0.58) 0%, rgba(54, 106, 255, 0.34) 28%, rgba(28, 58, 216, 0.10) 50%, transparent 72%);
+  background: radial-gradient(120px circle at var(--gx, 50%) var(--gy, 50%), rgba(83,132,255,.62) 0%, rgba(56,104,255,.30) 34%, rgba(28,58,216,.10) 52%, transparent 72%);
   opacity: 0;
   transition: opacity .18s ease;
   z-index: 0;
@@ -1326,12 +1413,10 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 .behance-btn::after{
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 1px;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow:
-    inset 0 0 22px rgba(114, 161, 255, 0.10),
-    inset 0 -8px 20px rgba(24, 46, 126, 0.16);
+  background: linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 24%, rgba(255,255,255,.015) 100%);
   z-index: 0;
 }
 
@@ -1343,14 +1428,14 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 
 .cta-btn:hover,
 .behance-btn:hover{
-  transform: translateY(-1px);
-  border-color: rgba(135, 177, 255, 0.92);
+  background: rgba(9, 14, 33, 0.86);
+  border-color: rgba(112, 157, 255, 1);
   color: #FFFFFF;
+  transform: translateY(-1px);
   box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,0.05),
-    inset 0 0 28px rgba(79, 125, 255, 0.18),
-    0 16px 34px rgba(5, 14, 46, 0.42),
-    0 0 28px rgba(56, 104, 255, 0.26);
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    0 0 18px rgba(52, 102, 255, 0.22),
+    0 0 34px rgba(24, 56, 166, 0.14);
 }
 
 .cta-btn:hover::before,
@@ -1365,13 +1450,15 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 
 .behance-btn{
   margin: 14px 18px 18px;
-  padding: 10px 18px;
+  padding: 9px 16px;
+  align-self: flex-start;
+  font-size: 0.82rem;
 }
 
 @media (hover: none){
   .cta-btn::before,
   .behance-btn::before{
-    opacity: .42;
-    background: radial-gradient(120px circle at 50% 50%, rgba(110, 167, 255, 0.42) 0%, rgba(52, 103, 255, 0.22) 34%, transparent 72%);
+    opacity: .26;
+    background: radial-gradient(120px circle at 50% 50%, rgba(83,132,255,.34) 0%, rgba(56,104,255,.12) 42%, transparent 72%);
   }
 }
