@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.04, rootMargin: "0px 0px 100px 0px" });
     revealEls.forEach(el => io.observe(el));
   }
 
@@ -108,6 +108,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function openModal(modal) {
     if (!modal) return;
     lastFocusedElement = document.activeElement;
+    // Evita baixar dezenas de imagens dos projetos antes de o usuário abrir a galeria.
+    modal.querySelectorAll('img[data-src]').forEach(img => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -188,3 +193,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Em dispositivos de toque, um toque sobre o vídeo ativa/desativa seu áudio.
+document.addEventListener('DOMContentLoaded', () => {
+  if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
+  document.querySelectorAll('#videos .video-card video, #videos-single .single-card video, #videos-feed .feed-card video, #videos-horizontal .video-card video').forEach(video => {
+    video.setAttribute('aria-label', 'Toque para ativar ou desativar o som');
+    video.addEventListener('click', () => {
+      const turnOn = video.muted;
+      document.querySelectorAll('main video').forEach(other => { if (other !== video) other.muted = true; });
+      video.muted = !turnOn;
+      if (video.paused) video.play().catch(() => {});
+    });
+  });
+});
+
+
+// Brilho do Behance: apenas o pequeno cartão reage ao ponteiro.
+// Sem listener global de mouse/scroll e sem animação contínua.
+(() => {
+  const card = document.querySelector('.behance-glow-link');
+  if (!card || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  let frame = 0;
+  card.addEventListener('pointermove', e => {
+    if (frame) return;
+    frame = requestAnimationFrame(() => {
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - bounds.left}px`);
+      card.style.setProperty('--my', `${e.clientY - bounds.top}px`);
+      frame = 0;
+    });
+  }, { passive: true });
+  card.addEventListener('pointerleave', () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    card.style.setProperty('--mx', '50%');
+    card.style.setProperty('--my', '50%');
+  });
+})();
