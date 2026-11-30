@@ -1250,3 +1250,128 @@ footer{
   #behance-more .behance-more-copy h2 { font-size: clamp(1.65rem, 7.2vw, 2.2rem); }
   #behance-more .behance-glow-content { padding: 15px; }
 }
+
+
+/* ---- Refinamento final: Behance antes do contato + luz azul discreta ---- */
+#contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
+}
+#contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 58% 98% at 50% 104%, rgba(25,66,194,.16) 0%, rgba(22,58,168,.065) 46%, transparent 79%);
+}
+#contact .contact-inner { position: relative; z-index: 1; }
+/* Mais espaço para os ícones e afastamento dos limites do rodapé. */
+footer.wrap { padding-top: 38px; padding-bottom: 58px; min-height: 142px; }
+footer .social-links { gap: 18px; margin: 0; align-items: center; justify-content: center; }
+footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
+/* O botão não disputa espaço com os ícones ao chegar no rodapé. */
+.whatsapp-float { transition: opacity .22s ease, visibility .22s ease, transform .2s ease; }
+.whatsapp-float.is-footer-visible { opacity: 0; visibility: hidden; pointer-events: none; }
+@media (max-width: 860px) {
+  #contact::before { background: radial-gradient(ellipse 105% 80% at 50% 95%, rgba(28,70,205,.14), transparent 77%); }
+  footer.wrap { min-height: 0; padding: 32px 24px 42px; row-gap: 22px; }
+  footer .social-links { order: 0; width: 100%; gap: 20px; }
+  footer .social-links a { width: 44px; height: 44px; flex-basis: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .whatsapp-float { transition: none; } }
+
+
+/* ---------- Botões com glow azul dinâmico ---------- */
+.cta-btn,
+.behance-btn{
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 123, 255, 0.78);
+  background:
+    linear-gradient(180deg, rgba(11, 18, 44, 0.96) 0%, rgba(7, 12, 32, 0.98) 100%),
+    radial-gradient(circle at 50% 120%, rgba(48, 93, 255, 0.24), transparent 55%);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.03),
+    inset 0 0 24px rgba(53, 97, 255, 0.10),
+    0 10px 24px rgba(3, 10, 35, 0.35),
+    0 0 0 1px rgba(28, 58, 216, 0.10);
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .25s ease,
+    background .25s ease;
+}
+
+.cta-btn::before,
+.behance-btn::before{
+  content: '';
+  position: absolute;
+  inset: -18%;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(130px circle at var(--gx, 50%) var(--gy, 50%), rgba(120, 174, 255, 0.58) 0%, rgba(54, 106, 255, 0.34) 28%, rgba(28, 58, 216, 0.10) 50%, transparent 72%);
+  opacity: 0;
+  transition: opacity .18s ease;
+  z-index: 0;
+}
+
+.cta-btn::after,
+.behance-btn::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 22px rgba(114, 161, 255, 0.10),
+    inset 0 -8px 20px rgba(24, 46, 126, 0.16);
+  z-index: 0;
+}
+
+.cta-btn > *,
+.behance-btn > *{
+  position: relative;
+  z-index: 1;
+}
+
+.cta-btn:hover,
+.behance-btn:hover{
+  transform: translateY(-1px);
+  border-color: rgba(135, 177, 255, 0.92);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.05),
+    inset 0 0 28px rgba(79, 125, 255, 0.18),
+    0 16px 34px rgba(5, 14, 46, 0.42),
+    0 0 28px rgba(56, 104, 255, 0.26);
+}
+
+.cta-btn:hover::before,
+.behance-btn:hover::before{
+  opacity: 1;
+}
+
+.cta-btn:active,
+.behance-btn:active{
+  transform: translateY(0);
+}
+
+.behance-btn{
+  margin: 14px 18px 18px;
+  padding: 10px 18px;
+}
+
+@media (hover: none){
+  .cta-btn::before,
+  .behance-btn::before{
+    opacity: .42;
+    background: radial-gradient(120px circle at 50% 50%, rgba(110, 167, 255, 0.42) 0%, rgba(52, 103, 255, 0.22) 34%, transparent 72%);
+  }
+}

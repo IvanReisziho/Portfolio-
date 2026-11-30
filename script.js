@@ -231,3 +231,30 @@ document.addEventListener('DOMContentLoaded', () => {
     card.style.setProperty('--my', '50%');
   });
 })();
+
+
+// Evita a sobreposição do WhatsApp com os ícones do rodapé (em todas as páginas).
+document.addEventListener('DOMContentLoaded', () => {
+  const footer = document.querySelector('footer');
+  const floatingButton = document.querySelector('.whatsapp-float');
+  if (!footer || !floatingButton || !('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    floatingButton.classList.toggle('is-footer-visible', entries[0].isIntersecting);
+  }, { threshold: 0, rootMargin: '0px 0px -18px 0px' });
+  observer.observe(footer);
+});
+
+
+// ---------- Glow dinâmico dos botões ----------
+document.querySelectorAll('.cta-btn, .behance-btn').forEach((button) => {
+  const updateGlow = (event) => {
+    const rect = button.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    button.style.setProperty('--gx', `${x}%`);
+    button.style.setProperty('--gy', `${y}%`);
+  };
+
+  button.addEventListener('pointermove', updateGlow);
+  button.addEventListener('pointerenter', updateGlow);
+});
