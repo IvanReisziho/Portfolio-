@@ -1478,3 +1478,114 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 @media (hover: none) {
   .cta-btn::before, .behance-btn::before { opacity: 0; }
 }
+
+
+/* ===== Cards de vídeo compactos — preserva a composição Veertien ===== */
+/* Cards verticais: escala menor e alinhamento consistente */
+#videos .video-grid {
+  grid-template-columns: repeat(5, minmax(0, 164px));
+  justify-content: center;
+  gap: 16px;
+}
+#videos .video-grid .video-card { min-width: 0; width: 100%; }
+#videos .video-card .frame { border-radius: 12px; }
+#videos .video-card h3 { margin-top: 9px; font-size: .88rem; }
+#videos .video-card p { font-size: .77rem; }
+#videos .video-card .play-badge { width: 30px; height: 30px; right: 9px; bottom: 9px; }
+
+/* Cards do feed e vídeos horizontais também menores */
+#videos-feed .feed-grid {
+  grid-template-columns: repeat(4, minmax(0, 190px));
+  justify-content: center;
+  gap: 16px;
+}
+#videos-horizontal .video-grid-horizontal {
+  grid-template-columns: repeat(2, minmax(0, 360px));
+  justify-content: center;
+  gap: 22px;
+}
+#videos-horizontal .video-grid-horizontal .video-card:nth-child(3) {
+  grid-column: auto;
+}
+
+/* Rolagem lateral compacta em vez de vídeos enormes no celular */
+@media (max-width: 900px) {
+  #videos .video-grid {
+    grid-template-columns: repeat(5, minmax(0, 43vw));
+    justify-content: start;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+  #videos-feed .feed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 390px;
+    gap: 12px;
+    margin-inline: auto;
+  }
+  #videos-horizontal .video-grid-horizontal {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 370px;
+    margin-inline: auto;
+    gap: 22px;
+  }
+}
+@media (max-width: 480px) {
+  #videos .video-grid { grid-template-columns: repeat(5, minmax(0, 42vw)); }
+  #videos .video-card h3 { font-size: .82rem; }
+  #videos .video-card p { font-size: .73rem; }
+}
+
+
+/* ---------- Ajuste da grade de projetos: 2x2 com mais respiro ---------- */
+.work-grid{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.work-item{
+  border-radius: 18px;
+  border: 1px solid rgba(57, 72, 128, 0.55);
+  background: rgba(8, 10, 20, 0.82);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.015) inset;
+}
+.work-item .frame{
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+.work-item img,
+.work-item video{
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+@media (max-width: 860px){
+  .work-grid{
+    grid-template-columns: 1fr;
+    max-width: 100%;
+    gap: 20px;
+  }
+  .work-item,
+  .work-item .frame,
+  .work-item img,
+  .work-item video{
+    border-radius: 16px 16px 0 0;
+  }
+  .work-item{ border-radius: 16px; }
+}
+@media (min-width: 861px) and (max-width: 1120px){
+  .work-grid{
+    max-width: 700px;
+    gap: 24px;
+  }
+}
+
+
+/* Contexto visual do projeto Veertien: imagem informativa após os vídeos */
+.veertien-context { width: min(100%, 850px); margin: 36px auto 0; text-align: center; }
+.veertien-context-kicker { font-size: .72rem; font-weight: 600; letter-spacing: .19em; color: var(--accent-2); margin: 0 0 10px; }
+.veertien-context h3 { font: 500 clamp(1.5rem, 3vw, 2.1rem)/1.2 var(--serif); margin: 0 0 12px; }
+.veertien-context > p:not(.veertien-context-kicker) { max-width: 60ch; margin: 0 auto 23px; line-height: 1.6; color: var(--text-muted); }
+.veertien-context img { width: 100%; height: auto; display: block; border-radius: 14px; }
+@media (max-width: 860px) { .veertien-context { margin-top: 26px; } .veertien-context > p:not(.veertien-context-kicker) { font-size: .9rem; } }
