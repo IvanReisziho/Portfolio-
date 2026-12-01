@@ -87,6 +87,22 @@
     </div>
   </section>
 
+  <!-- ================= DESTAQUE PIPER ================= -->
+  <section id="videos-piper" aria-labelledby="piper-video-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <h2 id="piper-video-title">Piper-Heidsieck | Motion para DOOH</h2>
+        <p>Peças animadas para campanhas de Digital Out of Home (DOOH) da Piper-Heidsieck, exibidas em outdoors digitais de rua e em shoppings de Brasília. Vídeos adaptados a diferentes formatos e proporções de tela.</p>
+      </div>
+      <div class="piper-feature" data-reveal>
+        <video autoplay muted loop playsinline preload="metadata" poster="piper_video_poster.webp" aria-label="Animação visual Piper, exibida sem áudio">
+          <source src="VIDEO_PORT_PIPER_WEB.mp4" type="video/mp4">
+          Seu navegador não oferece suporte a vídeos HTML5.
+        </video>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= GRID DE VÍDEOS ================= -->
   <section id="videos">
     <div class="wrap">
@@ -258,8 +274,8 @@
   <section id="videos-horizontal">
     <div class="wrap">
       <div class="section-head" data-reveal>
-        <h2>Vídeos horizontais</h2>
-        <p>Projetos em formato horizontal pensados para apresentações, campanhas e experiências digitais em tela ampla.</p>
+        <h2>Vídeos para a Mostra Nacional de Cinema Brasileiro</h2>
+        <p>Mais de 150 peças animadas integraram a programação do festival, exibidas em uma tela de cinema. Esta seleção apresenta parte do trabalho de motion design criado para levar a identidade visual do evento à grande tela.</p>
       </div>
 
       <div class="video-grid-horizontal">
@@ -322,7 +338,7 @@
 
   document.querySelectorAll('main video').forEach(function (video) {
     // o vídeo de fundo da intro é decorativo: fica sempre mudo
-    if (video.closest('.hero-media')) return;
+    if (video.closest('.hero-media, #videos-piper')) return;
 
     var host = video.closest('.video-card, .showcase-card, .feed-card, .single-card') || video;
     var toggle = host.querySelector('.mute-toggle');
