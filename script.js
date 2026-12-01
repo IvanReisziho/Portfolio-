@@ -35,25 +35,6 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach(el => io.observe(el));
   }
 
-  // ---------- Botão de ativar/desativar áudio (vídeos sobrepostos) ----------
-  document.querySelectorAll('.mute-toggle').forEach(btn => {
-    const card = btn.closest('.showcase-card');
-    const video = card ? card.querySelector('video') : null;
-    if (!video) return;
-    btn.addEventListener('click', () => {
-      video.muted = !video.muted;
-      btn.setAttribute('aria-pressed', String(!video.muted));
-      btn.setAttribute('aria-label', video.muted ? 'Ativar áudio' : 'Desativar áudio');
-    });
-  });
-
-  // ---------- Vídeos: play no hover, pause ao sair ----------
-  document.querySelectorAll('.video-card video').forEach(video => {
-    const card = video.closest('.video-card');
-    card.addEventListener('mouseenter', () => { video.play().catch(()=>{}); });
-    card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
-  });
-
   // ---------- Carrosséis (cards de projeto + modal) ----------
   function initCarousel(el) {
     const imgs = Array.from(el.querySelectorAll(':scope > img'));
@@ -194,21 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-// Em dispositivos de toque, um toque sobre o vídeo ativa/desativa seu áudio.
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.matchMedia('(hover: none), (pointer: coarse)').matches) return;
-  document.querySelectorAll('#videos .video-card video, #videos-single .single-card video, #videos-feed .feed-card video, #videos-horizontal .video-card video').forEach(video => {
-    video.setAttribute('aria-label', 'Toque para ativar ou desativar o som');
-    video.addEventListener('click', () => {
-      const turnOn = video.muted;
-      document.querySelectorAll('main video').forEach(other => { if (other !== video) other.muted = true; });
-      video.muted = !turnOn;
-      if (video.paused) video.play().catch(() => {});
-    });
-  });
-});
-
-
 // Brilho do Behance: apenas o pequeno cartão reage ao ponteiro.
 // Sem listener global de mouse/scroll e sem animação contínua.
 (() => {
@@ -286,3 +252,61 @@ document.querySelectorAll('.cta-btn, .behance-btn').forEach((button) => {
 
 
 
+
+// Áudio e reprodução: mouse no desktop, toque no celular, um vídeo audível por vez.
+document.addEventListener('DOMContentLoaded', () => {
+  const videos = [...document.querySelectorAll('#videos-single video, #videos-showcase .showcase-a video, #videos-showcase .showcase-c video, #videos video, #videos-feed video, #videos-horizontal video')];
+  const sync = video => {
+    const host = video.closest('.showcase-card, .single-card, .video-card, .feed-card');
+    const button = host?.querySelector('.mute-toggle');
+    if (button) {
+      button.setAttribute('aria-pressed', String(!video.muted));
+      button.setAttribute('aria-label', video.muted ? 'Ativar áudio' : 'Desativar áudio');
+    }
+  };
+  const silence = video => { video.muted = true; sync(video); };
+  const sound = video => {
+    videos.forEach(other => { if (other !== video) silence(other); });
+    video.muted = false; sync(video);
+    video.play().catch(() => { silence(video); video.play().catch(() => {}); });
+  };
+  const toggle = video => { if (video.muted) sound(video); else silence(video); };
+  videos.forEach(video => {
+    silence(video);
+    const host = video.closest('.showcase-card, .single-card, .video-card, .feed-card') || video;
+    const hoverTarget = video.closest('.frame') || host;
+    hoverTarget.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') sound(video); });
+    hoverTarget.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      silence(video);
+      if (!video.autoplay) video.pause();
+    });
+    video.tabIndex = 0;
+    video.setAttribute('aria-label', 'Vídeo: clique ou toque para alternar o áudio');
+    video.addEventListener('click', () => toggle(video));
+    video.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(video); }
+    });
+    const button = host.querySelector('.mute-toggle');
+    if (button) button.addEventListener('click', event => { event.stopPropagation(); toggle(video); });
+  });
+  // Silencia peças que saem da tela; pausa vídeos automáticos fora da área visível.
+  const all = [...document.querySelectorAll('main video')];
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(({target, isIntersecting}) => {
+      if (!isIntersecting) { silence(target); target.pause(); }
+      else if (!target.hidden && (target.autoplay || target.closest('#videos'))) { target.play().catch(() => {}); }
+    }), {threshold: 0.08});
+    all.forEach(video => observer.observe(video));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) all.forEach(silence); });
+  const alpha = document.querySelector('.showcase-b video');
+  const fallback = document.querySelector('.veertien-alpha-fallback');
+  if (alpha && fallback) {
+    const staticImage = () => { alpha.pause(); alpha.removeAttribute('autoplay'); alpha.hidden = true; fallback.hidden = false; };
+    alpha.addEventListener('error', staticImage);
+    alpha.querySelector('source')?.addEventListener('error', staticImage);
+    // Safari pode reproduzir VP9 sem preservar o canal alfa.
+    if (/AppleWebKit/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR|Android/.test(navigator.userAgent) || /iPhone|iPad|iPod/.test(navigator.userAgent)) staticImage();
+  }
+});

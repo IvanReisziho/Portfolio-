@@ -1666,3 +1666,22 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
 
 /* Sem imagem abaixo dos três vídeos Veertien */
 .veertien-context > p:not(.veertien-context-kicker) { margin-bottom: 0; }
+
+/* Acabamento dos vídeos: cantos arredondados sem moldura, exceto Piper. */
+#videos-single .single-card,
+#videos-showcase .showcase-a, #videos-showcase .showcase-c,
+#videos .video-card .frame, #videos-feed .feed-card .frame,
+#videos-horizontal .video-card .frame {
+  border: 0 !important; border-radius: 16px !important; overflow: hidden;
+}
+#videos-piper .piper-feature { border: 1px solid rgba(75,97,160,.55); border-radius: 20px; }
+#videos-showcase .showcase-b { border: 0; background: transparent; box-shadow: none; pointer-events: none; border-radius: 16px; }
+#videos-showcase .showcase-b video, #videos-showcase .showcase-b img { width: 100%; height: auto; border-radius: 16px; background: transparent; }
+#videos-showcase [hidden] { display: none !important; }
+#videos-single video, #videos-showcase .showcase-a video, #videos-showcase .showcase-c video,
+#videos .video-card video, #videos-feed video, #videos-horizontal video { cursor: pointer; }
+@media(max-width:860px) {
+  #videos-single .single-card, #videos-showcase .showcase-a, #videos-showcase .showcase-c,
+  #videos .video-card .frame, #videos-feed .feed-card .frame, #videos-horizontal .video-card .frame { border-radius: 12px !important; }
+  #videos-piper .piper-feature { border-radius: 16px; }
+}
