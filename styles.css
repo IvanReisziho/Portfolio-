@@ -1640,23 +1640,6 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
   overflow: hidden;
 }
 
-/* Brilho atmosférico local ao cursor: elemento visual, não captura cliques */
-.site-cursor-glow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 440px;
-  height: 440px;
-  z-index: 39;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(42,97,255,.13) 0%, rgba(30,76,219,.055) 36%, transparent 70%);
-  transform: translate3d(-600px,-600px,0);
-  opacity: 0;
-  transition: opacity .22s ease;
-  will-change: transform;
-}
-.site-cursor-glow.is-visible { opacity: 1; }
 @media (max-width: 900px) {
   #videos-feed .feed-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1679,6 +1662,7 @@ footer .social-links a { flex: 0 0 42px; width: 42px; height: 42px; }
   #videos-horizontal .video-grid-horizontal { max-width: 100%; }
   #videos-piper .piper-feature { border-radius: 13px; }
 }
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .site-cursor-glow { display: none; }
-}
+
+
+/* Sem imagem abaixo dos três vídeos Veertien */
+.veertien-context > p:not(.veertien-context-kicker) { margin-bottom: 0; }

@@ -285,26 +285,4 @@ document.querySelectorAll('.cta-btn, .behance-btn').forEach((button) => {
 });
 
 
-// Luz azul suave que acompanha o ponteiro nas páginas (desktop somente).
-document.addEventListener('DOMContentLoaded', () => {
-  if (!window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
-  const glow = document.createElement('div');
-  glow.className = 'site-cursor-glow';
-  glow.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(glow);
-  let frame = 0;
-  let x = -500, y = -500;
-  document.addEventListener('pointermove', (event) => {
-    if (event.pointerType && event.pointerType !== 'mouse') return;
-    x = event.clientX;
-    y = event.clientY;
-    glow.classList.add('is-visible');
-    if (frame) return;
-    frame = requestAnimationFrame(() => {
-      glow.style.transform = `translate3d(${x - 220}px, ${y - 220}px, 0)`;
-      frame = 0;
-    });
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => glow.classList.remove('is-visible'));
-  window.addEventListener('blur', () => glow.classList.remove('is-visible'));
-});
+
